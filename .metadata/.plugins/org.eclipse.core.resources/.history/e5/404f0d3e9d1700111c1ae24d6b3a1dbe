@@ -1,0 +1,33 @@
+package com.skill3.main;
+
+import org.hibernate.Session;
+import org.hibernate.query.Query;
+
+import com.skill3.entity.Product;
+import com.skill3.util.HibernateUtil;
+
+public class PaginationDemo {
+
+    public static void main(String[] args) {
+
+        Session session = HibernateUtil.getSessionFactory().openSession();
+
+        System.out.println("---- First 3 Products ----");
+
+        Query<Product> page1 = session.createQuery("FROM Product", Product.class);
+        page1.setFirstResult(0);
+        page1.setMaxResults(3);
+
+        page1.list().forEach(System.out::println);
+
+        System.out.println("\n---- Next 3 Products ----");
+
+        Query<Product> page2 = session.createQuery("FROM Product", Product.class);
+        page2.setFirstResult(3);
+        page2.setMaxResults(3);
+
+        page2.list().forEach(System.out::println);
+
+        session.close();
+    }
+}

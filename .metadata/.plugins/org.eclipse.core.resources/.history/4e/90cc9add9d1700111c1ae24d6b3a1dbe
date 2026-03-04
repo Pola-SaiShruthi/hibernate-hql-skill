@@ -1,0 +1,37 @@
+package com.skill3.main;
+
+import org.hibernate.Session;
+
+import com.skill3.util.HibernateUtil;
+
+public class AggregateDemo {
+
+    public static void main(String[] args) {
+
+        Session session = HibernateUtil.getSessionFactory().openSession();
+
+        // Count total products
+        Long total = session.createQuery(
+                "SELECT COUNT(p) FROM Product p", Long.class)
+                .uniqueResult();
+
+        System.out.println("Total Products: " + total);
+
+        // Count products with quantity > 0
+        Long available = session.createQuery(
+                "SELECT COUNT(p) FROM Product p WHERE p.quantity > 0", Long.class)
+                .uniqueResult();
+
+        System.out.println("Available Products: " + available);
+
+        // Find minimum and maximum price
+        Object[] minMax = session.createQuery(
+                "SELECT MIN(price), MAX(price) FROM Product", Object[].class)
+                .uniqueResult();
+
+        System.out.println("Minimum Price: " + minMax[0]);
+        System.out.println("Maximum Price: " + minMax[1]);
+
+        session.close();
+    }
+}

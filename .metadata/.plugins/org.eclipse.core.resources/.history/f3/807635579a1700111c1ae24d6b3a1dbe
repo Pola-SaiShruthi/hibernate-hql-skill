@@ -1,0 +1,5 @@
+package com.skill3.entity;
+
+public class Product {
+
+}

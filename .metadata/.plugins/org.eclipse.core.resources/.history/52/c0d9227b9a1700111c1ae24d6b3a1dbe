@@ -1,0 +1,5 @@
+package com.skill3.util;
+
+public class HibernateUtil {
+
+}

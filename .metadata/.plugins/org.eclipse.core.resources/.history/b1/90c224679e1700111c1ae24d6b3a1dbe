@@ -1,0 +1,26 @@
+package com.skill3.main;
+
+import org.hibernate.Session;
+import org.hibernate.query.Query;
+
+import com.skill3.entity.Product;
+import com.skill3.util.HibernateUtil;
+
+public class WhereDemo {
+
+    public static void main(String[] args) {
+
+        Session session = HibernateUtil.getSessionFactory().openSession();
+
+        Query<Product> q = session.createQuery(
+                "FROM Product WHERE price BETWEEN :low AND :high",
+                Product.class);
+
+        q.setParameter("low", 1000.0);
+        q.setParameter("high", 30000.0);
+
+        q.list().forEach(System.out::println);
+
+        session.close();
+    }
+}
